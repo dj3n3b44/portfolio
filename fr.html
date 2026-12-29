@@ -18,15 +18,15 @@
   <link rel="alternate" hreflang="en" href="en.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
+  <meta name="theme-color" content="#0a0e1a">
 </head>
 <body>
 
   <nav class="site-nav" aria-label="Navigation principale">
     <div class="container">
-      <a class="brand" href="#top">&lt;DD<span>/</span>&gt;</a>
+      <a class="brand" href="#top">Djeneba Diallo</a>
       <div class="nav-links">
         <a href="#projets">Projets</a>
         <a href="#parcours">Parcours</a>
@@ -43,19 +43,13 @@
     <!-- PRÉSENTATION -->
     <header class="hero" id="top">
       <div class="container">
-        <img class="avatar" src="docs/images/avatar.png" alt="Photo de Djeneba Diallo" width="200" height="300">
         <div class="hero-text">
-          <span class="eyebrow">// Bonjour, je suis</span>
+          <span class="hello">Bonjour, je suis</span>
           <h1>Djeneba Diallo</h1>
           <p class="hero-tagline">Étudiante en 3e année de BUT Informatique, parcours <strong>Administration, gestion et exploitation des données</strong>. Je modélise des bases de données, j'analyse et je visualise des données (SQL, Python, Qlik) et je développe des applications web.</p>
-          <div class="hero-meta">
-            <span class="status-badge"><span class="status-dot"></span>Disponible le 8 mars 2027 · stage de 14 à 16 semaines</span>
-            <span class="meta-chip">📍 Île-de-France</span>
-            <span class="meta-chip">🚗 Permis B</span>
-          </div>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="docs/CV_fr.pdf" download="CV_DIALLO_Djeneba.pdf">📄 Télécharger mon CV</a>
-            <a class="btn btn-outline" href="#contact">✉️ Me contacter</a>
+            <a class="btn btn-primary" href="docs/CV_fr.pdf" download="CV_DIALLO_Djeneba.pdf">Télécharger mon CV</a>
+            <a class="btn btn-outline" href="#contact">Me contacter</a>
             <a class="btn btn-outline" href="https://www.linkedin.com/in/djenebadiallo06/" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
               LinkedIn
@@ -66,21 +60,32 @@
             </a>
           </div>
         </div>
+        <div class="hero-visual">
+          <div class="portrait"><img class="avatar" src="docs/images/avatar.png" alt="Photo de Djeneba Diallo" width="408" height="612"></div>
+          <div class="fiche">
+            <p class="fiche-titre"><span class="status-dot"></span>Je recherche un stage</p>
+            <dl>
+              <div><dt>Début</dt><dd>8 mars 2027 <span id="countdown"></span></dd></div>
+              <div><dt>Durée</dt><dd>14 à 16 semaines</dd></div>
+              <div><dt>Lieu</dt><dd>Partout dans le monde</dd></div>
+              <div><dt>Mobilité</dt><dd>Permis B</dd></div>
+            </dl>
+          </div>
+        </div>
       </div>
     </header>
 
     <!-- PROJETS -->
-    <section id="projets">
+    <section class="band-projects" id="projets">
       <div class="container">
-        <span class="eyebrow">// 01. Projets</span>
-        <h2>Projets phares</h2>
-        <p class="section-intro">Une sélection de mes réalisations les plus représentatives, en entreprise et en formation.</p>
+        <h2>Mes projets</h2>
+        <p class="section-intro">Une sélection de mes réalisations les plus représentatives, en entreprise et en formation. Cliquez sur une image pour l'agrandir.</p>
 
         <div class="featured-list">
 
-          <article class="featured-card reveal" id="carte-stage-amasco">
+          <article class="featured-card amasco" id="carte-stage-amasco" data-short="Stage Amasco" data-type="web" data-skills="HTML|CSS|JavaScript|Google Apps Script">
             <div class="featured-media">
-              <img src="docs/images/soutenance_amasco.png" alt="Soutenance du stage aux Ateliers Amasco">
+              <img loading="lazy" src="docs/images/soutenance_amasco.png" alt="Soutenance du stage aux Ateliers Amasco">
             </div>
             <div class="project-body">
               <span class="project-tag">Stage en entreprise · Chargée de projet RGPD</span>
@@ -93,7 +98,7 @@
               <p class="project-desc">Développement d'une application web et d'un backend Google Apps Script : tableau de bord de modération et algorithme d'attribution automatique des droits à l'image.</p>
               <div class="badges">
                 <span class="badge"><img src="docs/images/html.png" alt=""> HTML/CSS</span>
-                <span class="badge">Google Apps Script</span>
+                <span class="badge"><img src="docs/images/appsscript.svg" alt=""> Google Apps Script</span>
               </div>
               <details class="analysis">
                 <summary>Ce que j'en retiens</summary>
@@ -103,15 +108,15 @@
                 </div>
               </details>
               <div class="project-actions">
-                <a class="btn btn-primary" href="docs/projet/Soutenance_Stage_Diallo.pdf" target="_blank">📊 Voir la soutenance</a>
+                <a class="btn btn-primary" href="docs/projet/Soutenance_Stage_Diallo.pdf" target="_blank">Voir la soutenance</a>
                 <a class="link-secondary" href="docs/projet/Rapport_Stage_Diallo.pdf" target="_blank">Lire le rapport (PDF)</a>
               </div>
             </div>
           </article>
 
-          <article class="featured-card reveal" id="carte-sae-qlik">
+          <article class="featured-card air" id="carte-sae-qlik" data-short="Qualité de l'air" data-type="data" data-skills="SQL|Python|Qlik Analytics">
             <div class="featured-media">
-              <img class="img-top" src="docs/images/qlik_dashboard.jpg" alt="Tableau de bord Qlik sur la qualité de l'air">
+              <img loading="lazy" class="img-top" src="docs/images/qlik_dashboard.jpg" alt="Tableau de bord Qlik sur la qualité de l'air">
             </div>
             <div class="project-body">
               <span class="project-tag">SAÉ · Projet en équipe</span>
@@ -124,8 +129,8 @@
               <p class="project-desc">Étude de la qualité de l'air dans le monde : fusion et nettoyage de trois jeux de données (OpenAQ, World Cities, Banque mondiale) avec Python, modélisation relationnelle (3NF) et multidimensionnelle (schéma en constellation), puis tableau de bord Qlik pour repérer les anomalies.</p>
               <div class="badges">
                 <span class="badge"><img src="docs/images/sql.png" alt=""> SQL</span>
-                <span class="badge">Python</span>
-                <span class="badge">Qlik</span>
+                <span class="badge"><img src="docs/images/python.svg" alt=""> Python</span>
+                <span class="badge"><img src="docs/images/qlik_analytics.png" alt=""> Qlik Analytics</span>
               </div>
               <details class="analysis">
                 <summary>Compétences BUT</summary>
@@ -134,15 +139,15 @@
                 </div>
               </details>
               <div class="project-actions">
-                <a class="btn btn-primary" href="docs/images/qlik_dashboard.jpg" target="_blank">📊 Voir le tableau de bord</a>
+                <a class="btn btn-primary" href="docs/images/qlik_dashboard.jpg" target="_blank">Voir le tableau de bord</a>
                 <a class="link-secondary" href="docs/projet/Rapport_SAE_Qualite_Air.pdf" target="_blank">Lire le rapport (PDF)</a>
               </div>
             </div>
           </article>
 
-          <article class="featured-card reveal" id="carte-buvette">
+          <article class="featured-card buvette" id="carte-buvette" data-short="Buvette" data-type="web data" data-skills="PHP|SQL|HTML|CSS|GitHub">
             <div class="featured-media">
-              <img src="docs/images/buvette_project.png" alt="Capture du projet Buvette associative">
+              <img loading="lazy" src="docs/images/buvette_project.png" alt="Capture du projet Buvette associative">
             </div>
             <div class="project-body">
               <span class="project-tag">Projet universitaire</span>
@@ -164,7 +169,7 @@
                 </div>
               </details>
               <div class="project-actions">
-                <a class="btn btn-github" href="https://github.com/dj3n3b44/Project_Buvette" target="_blank" rel="noopener">💻 Voir le code sur GitHub</a>
+                <a class="btn btn-github" href="https://github.com/dj3n3b44/Project_Buvette" target="_blank" rel="noopener">Voir le code sur GitHub</a>
               </div>
             </div>
           </article>
@@ -175,8 +180,8 @@
 
         <div class="project-grid">
 
-          <article class="project-card reveal">
-            <img src="docs/images/java_game.png" alt="Capture du jeu 2D en JavaFX">
+          <article class="project-card" id="carte-jeu" data-short="Jeu 2D" data-type="autre" data-skills="Java|JavaFX|Git|GitHub|IntelliJ IDEA">
+            <img loading="lazy" src="docs/images/java_game.png" alt="Capture du jeu 2D en JavaFX">
             <div class="project-body">
               <h3>Jeu 2D (JavaFX)</h3>
               <div class="badges">
@@ -191,12 +196,12 @@
                   <p class="analysis-skills">Compétences BUT : Réaliser un développement d'application, Conduire un projet, Travailler dans une équipe informatique.</p>
                 </div>
               </details>
-              <a class="btn btn-github" href="https://github.com/dj3n3b44/Project_2DGame" target="_blank" rel="noopener">💻 Voir le code sur GitHub</a>
+              <a class="btn btn-github" href="https://github.com/dj3n3b44/Project_2DGame" target="_blank" rel="noopener">Voir le code sur GitHub</a>
             </div>
           </article>
 
-          <article class="project-card reveal">
-            <img src="docs/images/sql_project.png" alt="Capture du projet de modélisation MySQL">
+          <article class="project-card" data-short="Base de données" data-type="data" data-skills="SQL">
+            <img loading="lazy" src="docs/images/sql_project.png" alt="Capture du projet de modélisation MySQL">
             <div class="project-body">
               <h3>Modélisation de base de données (MySQL)</h3>
               <div class="badges">
@@ -210,12 +215,12 @@
                   <p class="analysis-skills">Compétences BUT : Gérer des données de l'information.</p>
                 </div>
               </details>
-              <a class="btn btn-secondary" href="docs/projet/projet_vente_velo.zip" download>📦 Télécharger le projet (ZIP)</a>
+              <a class="btn btn-secondary" href="docs/projet/projet_vente_velo.zip" download>Télécharger le projet (ZIP)</a>
             </div>
           </article>
 
-          <article class="project-card reveal">
-            <img src="docs/images/vm.png" alt="Capture du projet Serveur LAMP">
+          <article class="project-card" data-short="Serveur" data-type="autre" data-skills="Ubuntu|PHP|SQL">
+            <img loading="lazy" src="docs/images/vm.png" alt="Capture du projet Serveur LAMP">
             <div class="project-body">
               <h3>Serveur réseau (LAMP)</h3>
               <div class="badges">
@@ -223,25 +228,25 @@
                 <span class="badge">Apache / MySQL / PHP</span>
               </div>
               <p class="project-desc">Création d'une machine virtuelle Ubuntu et déploiement d'un environnement Apache/MySQL/PHP sécurisé.</p>
-              <a class="btn btn-secondary" href="https://www.canva.com/design/DAG6igfBygI/0RTGqXSI08VLag6Do96fbw/view" target="_blank" rel="noopener">📄 Voir la présentation</a>
+              <a class="btn btn-secondary" href="https://www.canva.com/design/DAG6igfBygI/0RTGqXSI08VLag6Do96fbw/view" target="_blank" rel="noopener">Voir la présentation</a>
             </div>
           </article>
 
-          <article class="project-card reveal">
-            <img src="docs/images/web_project.png" alt="Capture du site Jeux Olympiques">
+          <article class="project-card" data-short="Site des JO" data-type="web" data-skills="HTML|CSS|JavaScript">
+            <img loading="lazy" src="docs/images/web_project.png" alt="Capture du site Jeux Olympiques">
             <div class="project-body">
               <h3>Site Jeux Olympiques</h3>
               <div class="badges">
                 <span class="badge"><img src="docs/images/html.png" alt=""> HTML/CSS</span>
-                <span class="badge">JavaScript</span>
+                <span class="badge"><img src="docs/images/javascript.svg" alt=""> JavaScript</span>
               </div>
               <p class="project-desc">Mini-site dynamique et responsive consacré aux Jeux Olympiques, avec animations JavaScript.</p>
-              <a class="btn btn-secondary" href="https://saefinal-8ba1e.firebaseapp.com/" target="_blank" rel="noopener">🌐 Voir le site</a>
+              <a class="btn btn-secondary" href="https://saefinal-8ba1e.firebaseapp.com/" target="_blank" rel="noopener">Voir le site</a>
             </div>
           </article>
 
-          <article class="project-card reveal">
-            <img src="docs/images/projet_robot.jpg" alt="Photo de la main robotique">
+          <article class="project-card" data-short="Main robotique" data-type="autre" data-skills="">
+            <img loading="lazy" src="docs/images/projet_robot_web.jpg" alt="Photo de la main robotique">
             <div class="project-body">
               <h3>Main robotique (Arduino)</h3>
               <div class="badges">
@@ -249,7 +254,7 @@
                 <span class="badge">Systèmes embarqués</span>
               </div>
               <p class="project-desc">Système embarqué pilotant une main robotique à l'aide de capteurs de flexion analogiques.</p>
-              <a class="btn btn-secondary" href="docs/projet/mainRobotique.pdf" target="_blank">📄 Voir la présentation</a>
+              <a class="btn btn-secondary" href="docs/projet/mainRobotique.pdf" target="_blank">Voir la présentation</a>
             </div>
           </article>
 
@@ -258,20 +263,19 @@
     </section>
 
     <!-- PARCOURS -->
-    <section id="parcours">
+    <section class="band-background" id="parcours">
       <div class="container">
-        <span class="eyebrow">// 02. Parcours</span>
         <h2>Expériences &amp; formation</h2>
         <p class="section-intro">Du plus récent au plus ancien.</p>
 
         <div class="timeline">
-          <div class="timeline-item reveal">
+          <div class="timeline-item">
             <h3>BUT Informatique</h3>
             <span class="timeline-meta">2024 – 2027 · en cours</span>
             <p><strong>IUT de Montreuil</strong> – Parcours Administration, gestion et exploitation des données.</p>
           </div>
 
-          <div class="timeline-item reveal">
+          <div class="timeline-item">
             <h3>Animatrice informatique</h3>
             <span class="timeline-meta">Juillet 2026 · Telligo, Saint-Berthevin</span>
             <p>Conception et animation d'ateliers de programmation, création de mini-projets adaptables (logiciel et web) et accompagnement des participants dans la réalisation de leurs projets.</p>
@@ -284,20 +288,20 @@
             </details>
           </div>
 
-          <div class="timeline-item reveal">
+          <div class="timeline-item">
             <h3>Stage – Chargée de projet RGPD</h3>
             <span class="timeline-meta">Avril – juin 2026 · 8 semaines · Les Ateliers Amasco, Montrouge</span>
             <p>Étude d'une solution informatique de gestion des médias, mise en place d'un workflow conforme au RGPD et développement d'une application web (Google Apps Script).</p>
-            <a class="timeline-link" href="#carte-stage-amasco">&gt; Voir le projet en détail</a>
+            <a class="timeline-link" href="#carte-stage-amasco">Voir le projet en détail</a>
           </div>
 
-          <div class="timeline-item reveal">
+          <div class="timeline-item">
             <h3>BAFA &amp; PSC1</h3>
             <span class="timeline-meta">BAFA : 2023 – 2024 · IFAC / Cémea</span>
             <p>BAFA avec approfondissement « Accueillir des enfants en situation de handicap ». Expériences d'animation variées (animatrice de colonie, animatrice scientifique, animatrice éducative) : encadrement de groupes de 6 à 17 ans et gestion des imprévus. Titulaire du PSC1 (Prévention et secours civiques de niveau 1).</p>
           </div>
 
-          <div class="timeline-item reveal">
+          <div class="timeline-item">
             <h3>Baccalauréat STI2D</h3>
             <span class="timeline-meta">2022 – 2024 · Lycée Voillaume, Aulnay-sous-Bois</span>
             <p>Option Systèmes d'information et numérique, obtenu avec mention Très Bien.</p>
@@ -307,46 +311,41 @@
     </section>
 
     <!-- COMPÉTENCES -->
-    <section id="competences">
+    <section class="band-skills" id="competences">
       <div class="container">
-        <span class="eyebrow">// 03. Compétences</span>
         <h2>Ma boîte à outils</h2>
-        <p class="section-intro">Les langages et outils que j'ai utilisés dans mes projets.</p>
+        <p class="section-intro">Les langages et outils que j'ai utilisés dans mes projets. Cliquez sur un logo pour voir où je m'en suis servie.</p>
 
         <div class="skills-grid">
-          <div class="skill-group reveal">
-            <h3>👩🏾‍💻 Langages</h3>
+          <div class="skill-group">
+            <h3>Langages</h3>
             <div class="skills-logos">
               <div class="skill-item"><img src="docs/images/java.png" alt=""><span>Java</span></div>
               <div class="skill-item"><img src="docs/images/sql.png" alt=""><span>SQL</span></div>
               <div class="skill-item"><img src="docs/images/php.png" alt=""><span>PHP</span></div>
               <div class="skill-item"><img src="docs/images/html.png" alt=""><span>HTML</span></div>
               <div class="skill-item"><img src="docs/images/css.png" alt=""><span>CSS</span></div>
-            </div>
-            <div class="badges skills-extra">
-              <span class="badge">JavaFX</span>
-              <span class="badge">JavaScript</span>
-              <span class="badge">Python</span>
-              <span class="badge">C</span>
-              <span class="badge">Google Apps Script</span>
+              <div class="skill-item"><img class="logo-large" src="docs/images/javafx.png" alt=""><span>JavaFX</span></div>
+              <div class="skill-item"><img src="docs/images/javascript.svg" alt=""><span>JavaScript</span></div>
+              <div class="skill-item"><img src="docs/images/python.svg" alt=""><span>Python</span></div>
+              <div class="skill-item"><img src="docs/images/c.svg" alt=""><span>C</span></div>
+              <div class="skill-item"><img src="docs/images/appsscript.svg" alt=""><span>Google Apps Script</span></div>
             </div>
           </div>
 
-          <div class="skill-group reveal">
-            <h3>🛠️ Outils</h3>
+          <div class="skill-group">
+            <h3>Outils</h3>
             <div class="skills-logos">
               <div class="skill-item"><img src="docs/images/git.png" alt=""><span>Git</span></div>
               <div class="skill-item"><img src="docs/images/github.png" alt=""><span>GitHub</span></div>
               <div class="skill-item"><img src="docs/images/intellij.png" alt=""><span>IntelliJ IDEA</span></div>
               <div class="skill-item"><img src="docs/images/vscode.png" alt=""><span>VS Code</span></div>
-            </div>
-            <div class="badges skills-extra">
-              <span class="badge">Qlik</span>
+              <div class="skill-item"><img src="docs/images/qlik_analytics.png" alt=""><span>Qlik Analytics</span></div>
             </div>
           </div>
 
-          <div class="skill-group reveal">
-            <h3>🖥️ Systèmes</h3>
+          <div class="skill-group">
+            <h3>Systèmes</h3>
             <div class="skills-logos">
               <div class="skill-item"><img src="docs/images/ubuntu.png" alt=""><span>Ubuntu</span></div>
               <div class="skill-item"><img src="docs/images/windows.png" alt=""><span>Windows</span></div>
@@ -357,37 +356,60 @@
         <h3 class="subsection-title">Savoir-être, en pratique</h3>
 
         <div class="proof-grid">
-          <div class="proof-card reveal">
-            <h3>🎯 Autonomie &amp; rigueur</h3>
+          <div class="proof-card">
+            <h3>Autonomie &amp; rigueur</h3>
             <p>Pendant mon stage de 8 semaines, j'ai mené une étude RGPD et développé une application web pour l'entreprise.</p>
           </div>
-          <div class="proof-card reveal">
-            <h3>🤝🏾 Travail en équipe</h3>
+          <div class="proof-card">
+            <h3>Travail en équipe</h3>
             <p>SAÉ qualité de l'air en équipe de 4 et jeu 2D en groupe, avec gestion des conflits Git.</p>
           </div>
-          <div class="proof-card reveal">
-            <h3>🗣️ Pédagogie</h3>
+          <div class="proof-card">
+            <h3>Pédagogie</h3>
             <p>Conception et animation d'ateliers de programmation chez Telligo : expliquer simplement des notions techniques.</p>
           </div>
-          <div class="proof-card reveal">
-            <h3>🌱 Adaptabilité</h3>
+          <div class="proof-card">
+            <h3>Adaptabilité</h3>
             <p>BAFA avec approfondissement sur l'accueil d'enfants en situation de handicap et expériences d'animation variées.</p>
           </div>
         </div>
 
-        <p class="languages">🗣️ <strong>Langues :</strong> français (langue maternelle) · anglais (B2)</p>
+        <p class="languages"><strong>Langues :</strong> français (langue maternelle) · anglais (B2)</p>
+      </div>
+    </section>
+
+    <!-- QUESTIONS (transformées en discussion par script.js) -->
+    <section class="band-questions">
+      <div class="container">
+        <div class="questions-intro">
+          <h2>Posez-moi une question</h2>
+          <p class="section-intro">Choisissez une question, je vous réponds tout de suite.</p>
+        </div>
+        <dl class="questions">
+          <dt>Que recherchez-vous ?</dt>
+          <dd><p>Un stage de 14 à 16 semaines à partir du 8 mars 2027, partout dans le monde.</p><a href="docs/CV_fr.pdf" download="CV_DIALLO_Djeneba.pdf">Télécharger mon CV</a></dd>
+          <dt>Avez-vous déjà travaillé en entreprise ?</dt>
+          <dd><p>Oui. J'ai fait un stage de 8 semaines aux Ateliers Amasco : une étude sur la protection des données personnelles et une application web pour gérer leurs photos et vidéos. J'ai aussi animé des ateliers de programmation chez Telligo.</p><a href="#carte-stage-amasco">Voir le stage</a></dd>
+          <dt>De quel projet parler en premier ?</dt>
+          <dd><p>De l'étude sur la qualité de l'air dans le monde. Nous étions 4 : nous avons réuni trois sources de données, puis créé un tableau de bord pour repérer les anomalies.</p><a href="#carte-sae-qlik">Voir le projet</a></dd>
+          <dt>Savez-vous travailler en équipe ?</dt>
+          <dd><p>Oui, j'ai mené plusieurs projets en groupe, dont la qualité de l'air et un jeu 2D. J'ai aussi le BAFA et j'ai encadré des groupes de 6 à 17 ans.</p><a href="#carte-jeu">Voir le jeu 2D</a></dd>
+          <dt>Quelles langues parlez-vous ?</dt>
+          <dd><p>Le français, ma langue maternelle, et l'anglais, niveau B2.</p><a href="en.html">Voir ce site en anglais</a></dd>
+          <dt>Comment vous contacter ?</dt>
+          <dd><p>Par e-mail, par téléphone ou avec le formulaire en bas de cette page.</p><a href="#contact">Me contacter</a></dd>
+        </dl>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact">
+    <section class="band-contact" id="contact">
       <div class="container">
-        <span class="eyebrow">// 04. Contact</span>
         <h2>Travaillons ensemble</h2>
         <p class="section-intro">Vous cherchez une stagiaire à partir du 8 mars 2027 ? Je vous réponds rapidement.</p>
 
         <div class="contact-grid">
-          <div class="contact-links reveal">
+          <div class="contact-links">
             <a class="contact-link" href="mailto:djenebadiallocontact@gmail.com">
               <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5z"/></svg></span>
               <span><span class="contact-label">Email</span><span class="contact-value">djenebadiallocontact@gmail.com</span></span>
@@ -406,8 +428,8 @@
             </a>
           </div>
 
-          <form id="contact-form" class="reveal">
-            <h3>📬 Envoyez-moi un message</h3>
+          <form id="contact-form">
+            <h3>Envoyez-moi un message</h3>
             <input type="text" name="from_name" placeholder="Votre nom" aria-label="Votre nom" required>
             <input type="email" name="from_email" placeholder="Votre email" aria-label="Votre email" required>
             <input type="text" name="subject" placeholder="Sujet" aria-label="Sujet" required>
@@ -420,13 +442,12 @@
     </section>
 
     <!-- JURY BUT -->
-    <section id="jury">
+    <section class="band-jury" id="jury">
       <div class="container">
-        <span class="eyebrow">// 05. Pour le jury du BUT</span>
         <h2>Projets &amp; compétences du BUT</h2>
         <p class="section-intro">Cette matrice croise mes projets avec les compétences du BUT Informatique, pour une double lecture de mon portfolio.</p>
 
-        <div class="table-wrapper reveal">
+        <div class="table-wrapper">
           <table class="matrix">
             <tr>
               <th>Projets \ Compétences</th>
@@ -438,62 +459,62 @@
             </tr>
             <tr>
               <td>Stage Amasco : flux médias &amp; RGPD</td>
-              <td>✔️</td><td></td><td>✔️</td><td>✔️</td><td></td>
+              <td><span class="ok" role="img" aria-label="Oui"></span></td><td></td><td><span class="ok" role="img" aria-label="Oui"></span></td><td><span class="ok" role="img" aria-label="Oui"></span></td><td></td>
             </tr>
             <tr>
               <td>Animatrice informatique (Telligo)</td>
-              <td></td><td></td><td></td><td></td><td>✔️</td>
+              <td></td><td></td><td></td><td></td><td><span class="ok" role="img" aria-label="Oui"></span></td>
             </tr>
             <tr>
               <td>Buvette associative (MVC)</td>
-              <td>✔️</td><td></td><td>✔️</td><td>✔️</td><td></td>
+              <td><span class="ok" role="img" aria-label="Oui"></span></td><td></td><td><span class="ok" role="img" aria-label="Oui"></span></td><td><span class="ok" role="img" aria-label="Oui"></span></td><td></td>
             </tr>
             <tr>
               <td>Jeu 2D (JavaFX)</td>
-              <td>✔️</td><td></td><td></td><td>✔️</td><td>✔️</td>
+              <td><span class="ok" role="img" aria-label="Oui"></span></td><td></td><td></td><td><span class="ok" role="img" aria-label="Oui"></span></td><td><span class="ok" role="img" aria-label="Oui"></span></td>
             </tr>
             <tr>
               <td>Modélisation de base de données (MySQL)</td>
-              <td></td><td></td><td>✔️</td><td></td><td></td>
+              <td></td><td></td><td><span class="ok" role="img" aria-label="Oui"></span></td><td></td><td></td>
             </tr>
             <tr>
               <td>Gestion et analyse de données (SQL &amp; Qlik)</td>
-              <td></td><td></td><td>✔️</td><td></td><td>✔️</td>
+              <td></td><td></td><td><span class="ok" role="img" aria-label="Oui"></span></td><td></td><td><span class="ok" role="img" aria-label="Oui"></span></td>
             </tr>
             <tr>
               <td>Serveur réseau (LAMP)</td>
-              <td></td><td>✔️</td><td></td><td></td><td></td>
+              <td></td><td><span class="ok" role="img" aria-label="Oui"></span></td><td></td><td></td><td></td>
             </tr>
             <tr>
               <td>Site Jeux Olympiques</td>
-              <td>✔️</td><td></td><td></td><td></td><td></td>
+              <td><span class="ok" role="img" aria-label="Oui"></span></td><td></td><td></td><td></td><td></td>
             </tr>
           </table>
         </div>
 
         <h3 class="subsection-title">Détail par compétence</h3>
         <ul class="competences">
-          <li class="reveal">
+          <li>
             <strong>Réaliser un développement d'application</strong>
             <span class="competence-detail"><i>Projets liés :</i> Stage Amasco, Buvette associative, Jeu 2D, Site Jeux Olympiques.</span>
             <span class="competence-detail"><i>Outils exploités :</i> Java/JavaFX, PHP, HTML/CSS/JavaScript, Google Apps Script, architecture MVC.</span>
           </li>
-          <li class="reveal">
+          <li>
             <strong>Administrer des systèmes informatiques communicants complexes</strong>
             <span class="competence-detail"><i>Projets liés :</i> Serveur réseau (LAMP).</span>
             <span class="competence-detail"><i>Outils exploités :</i> Ubuntu, Apache, MySQL, machines virtuelles.</span>
           </li>
-          <li class="reveal">
+          <li>
             <strong>Gérer des données de l'information</strong>
             <span class="competence-detail"><i>Projets liés :</i> Stage Amasco, Buvette associative, Modélisation de base de données, Gestion et analyse de données.</span>
             <span class="competence-detail"><i>Outils exploités :</i> SQL/MySQL, modélisation MCD/MLD, Python, Qlik, Google Apps Script.</span>
           </li>
-          <li class="reveal">
+          <li>
             <strong>Conduire un projet</strong>
             <span class="competence-detail"><i>Projets liés :</i> Stage Amasco, Buvette associative, Jeu 2D.</span>
             <span class="competence-detail"><i>Outils exploités :</i> analyse des besoins, architecture MVC, Git/GitHub.</span>
           </li>
-          <li class="reveal">
+          <li>
             <strong>Travailler dans une équipe informatique</strong>
             <span class="competence-detail"><i>Projets liés :</i> Jeu 2D, Gestion et analyse de données, Animatrice informatique (Telligo).</span>
             <span class="competence-detail"><i>Outils exploités :</i> Git, GitHub, communication et vulgarisation.</span>
@@ -516,7 +537,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 
 </body>
 </html>
