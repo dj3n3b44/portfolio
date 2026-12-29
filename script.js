@@ -8,8 +8,7 @@ const messages = {
 
 const texts = {
   fr: {
-    filterLabel: "Filtrer les projets",
-    filters: { all: "Tous", data: "Données", web: "Web", autre: "Jeu, réseau et robotique" },
+    more: "Voir les 5 autres projets",
     usedIn: "utilisé dans",
     projects: ["projet", "projets"],
     zoom: "Agrandir l'image",
@@ -18,9 +17,9 @@ const texts = {
     next: "Image suivante",
     hello: "Bonjour, je suis Djeneba. Que voulez-vous savoir ?",
     copy: "Copier l'e-mail",
+    usedFor: "Utilisé dans",
+    draw: "Piocher une carte",
     copied: "E-mail copié",
-    mapTitle: "Tout est relié",
-    mapIntro: "Mes projets, et les outils utilisés pour chacun. Choisissez un élément pour voir ses liens.",
     mapHint: "Cliquez sur un projet ou un outil, ou attrapez-le pour le déplacer.",
     mapHintTouch: "Touchez un projet ou un outil.",
     madeWith: "Fait avec ",
@@ -35,8 +34,7 @@ const texts = {
     days: function(n) { return n === 1 ? "(demain)" : "(dans " + n + " jours)"; }
   },
   en: {
-    filterLabel: "Filter projects",
-    filters: { all: "All", data: "Data", web: "Web", autre: "Game, network and robotics" },
+    more: "See 5 more projects",
     usedIn: "used in",
     projects: ["project", "projects"],
     zoom: "Enlarge image",
@@ -45,9 +43,9 @@ const texts = {
     next: "Next image",
     hello: "Hi, I'm Djeneba. What would you like to know?",
     copy: "Copy email",
+    usedFor: "Used in",
+    draw: "Draw a card",
     copied: "Email copied",
-    mapTitle: "It is all connected",
-    mapIntro: "My projects, and the tools behind each one. Pick anything to see its links.",
     mapHint: "Click a project or a tool, or grab it to move it around.",
     mapHintTouch: "Tap a project or a tool.",
     madeWith: "Made with ",
@@ -101,54 +99,25 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   });
 }
 
-// Filtres des projets
-const cards = Array.from(document.querySelectorAll("[data-type]"));
-const projects = cards[0].closest("section");
-const featuredList = projects.querySelector(".featured-list");
-const otherTitle = projects.querySelector(".subsection-title");
-const filterBar = create("div", "filters");
-filterBar.setAttribute("role", "group");
-filterBar.setAttribute("aria-label", texts.filterLabel);
-
-function hasType(card, type) {
-  return type === "all" || card.dataset.type.split(" ").includes(type);
+// Les autres projets restent repliés jusqu'au clic
+const cards = Array.from(document.querySelectorAll("[data-short]"));
+const otherProjects = document.querySelector(".project-grid");
+const otherTitle = otherProjects.previousElementSibling;
+const moreButton = createButton("btn more-button", texts.more);
+function showOthers() {
+  otherProjects.hidden = otherTitle.hidden = false;
+  moreButton.remove();
 }
-
-function applyFilter(type) {
-  cards.forEach(function(card) { card.hidden = !hasType(card, type); });
-  otherTitle.hidden = type !== "all";
-  featuredList.hidden = !cards.some(function(card) { return !card.hidden && card.matches(".featured-card"); });
-  projects.classList.toggle("filtered", type !== "all");
-  filterBar.querySelectorAll("button").forEach(function(button) {
-    button.setAttribute("aria-pressed", button.dataset.filter === type);
-  });
-}
-
-cards.forEach(function(card, index) { card.style.viewTransitionName = "projet-" + index; });
-Object.keys(texts.filters).forEach(function(type) {
-  const button = createButton("filter", texts.filters[type]);
-  button.dataset.filter = type;
-  button.append(create("span", "filter-count", String(cards.filter(function(card) { return hasType(card, type); }).length)));
-  button.addEventListener("click", function() {
-    if (document.startViewTransition && !calm.matches) {
-      document.startViewTransition(function() { applyFilter(type); });
-    } else {
-      applyFilter(type);
-    }
-  });
-  filterBar.append(button);
+moreButton.addEventListener("click", function() {
+  showOthers();
+  otherProjects.querySelector("button").focus({ preventScroll: true });
 });
-featuredList.before(filterBar);
-applyFilter("all");
+otherProjects.hidden = otherTitle.hidden = true;
+otherProjects.after(moreButton);
 
-// Compétences : un clic sur un logo affiche les projets où il a servi
-const skillPanel = create("div", "skill-panel");
-skillPanel.id = "skill-panel";
-skillPanel.setAttribute("aria-live", "polite");
-let openSkill = null;
-
+// Affiche un projet et le met en évidence
 function showProject(card) {
-  applyFilter("all");
+  showOthers();
   card.scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
   card.classList.remove("highlight");
   void card.offsetWidth; // relance l'animation si on reclique
@@ -164,46 +133,6 @@ function openProjectLink(event) {
 }
 document.querySelectorAll("a[href^='#carte-']").forEach(function(link) {
   link.addEventListener("click", openProjectLink);
-});
-
-function closeSkill() {
-  if (openSkill) openSkill.setAttribute("aria-expanded", "false");
-  openSkill = null;
-  skillPanel.remove();
-}
-
-document.querySelectorAll(".skill-item").forEach(function(item) {
-  const name = item.textContent.trim();
-  const used = cards.filter(function(card) { return card.dataset.skills.split("|").includes(name); });
-  if (!used.length) return;
-
-  const button = createButton("skill-item skill-button");
-  button.append(...item.childNodes);
-  button.setAttribute("aria-expanded", "false");
-  button.setAttribute("aria-controls", "skill-panel");
-  item.replaceWith(button);
-
-  button.addEventListener("click", function() {
-    const wasOpen = openSkill === button;
-    closeSkill();
-    if (wasOpen) return;
-    openSkill = button;
-    button.setAttribute("aria-expanded", "true");
-    const list = create("div", "skill-projects");
-    used.forEach(function(card) {
-      const link = createButton("skill-project");
-      const thumbnail = create("img");
-      thumbnail.src = card.querySelector("img").src;
-      thumbnail.alt = "";
-      link.append(thumbnail, create("span", "", card.querySelector("h3").textContent));
-      link.addEventListener("click", function() { showProject(card); });
-      list.append(link);
-    });
-    const title = create("p", "skill-panel-title", name + " : " + texts.usedIn + " " + used.length + " " + texts.projects[used.length > 1 ? 1 : 0]);
-    if (lang === "en") title.textContent = title.textContent.replace(" :", ":");
-    skillPanel.replaceChildren(title, list);
-    button.closest(".skill-group").append(skillPanel);
-  });
 });
 
 // Constellation : moi au centre, mes projets autour, reliés aux outils utilisés
@@ -450,12 +379,10 @@ nodes.forEach(function(node) {
   });
 });
 
-const mapSection = create("section", "band-map");
-const mapContainer = create("div", "container");
 mapInfo.append(create("p", "", texts.mapHint));
-mapContainer.append(create("h2", "", texts.mapTitle), create("p", "section-intro", texts.mapIntro), map, mapInfo);
-mapSection.append(mapContainer);
-projects.before(mapSection);
+const mapSection = document.querySelector(".band-map");
+mapSection.firstElementChild.append(map, mapInfo);
+mapSection.hidden = false;
 
 let knownWidth = 0;
 new ResizeObserver(function() {
@@ -478,6 +405,106 @@ new IntersectionObserver(function(entries) {
   mapVisible = visible;
 }, { threshold: 0.25 }).observe(map);
 
+// Boîte à outils : des cartes en éventail, une seule est sortie à la fois
+const hands = create("div", "hands");
+const tools = [];
+let chosen = null;
+
+function chooseCard(tool) {
+  if (chosen === tool) return;
+  chosen = tool;
+  tools.forEach(function(other) {
+    other.classList.toggle("chosen", other === tool);
+    other.querySelector(".tool-face").setAttribute("aria-expanded", other === tool);
+  });
+}
+
+function createHand(groups) {
+  const hand = create("div", "hand");
+  const items = groups.flatMap(function(group) { return Array.from(group.querySelectorAll(".skill-item")); });
+  items.forEach(function(item, index) {
+    const name = item.textContent.trim();
+    const place = index - (items.length - 1) / 2;
+    const tool = create("div", "tool");
+    tool.style.setProperty("--c", item.style.getPropertyValue("--c"));
+    tool.style.setProperty("--turn", (place * 2).toFixed(1) + "deg");
+    tool.style.setProperty("--drop", (place * place * 2.2).toFixed(1) + "px");
+    tool.style.setProperty("--i", index);
+    const card = create("div", "tool-card");
+    const face = createButton("tool-face");
+    face.append(...item.childNodes);
+    face.addEventListener("click", function() { chooseCard(tool); });
+    face.addEventListener("focus", function() {
+      if (face.matches(":focus-visible")) chooseCard(tool);
+    });
+    const more = create("div", "tool-more");
+    more.append(create("p", "", item.dataset.info));
+    const used = cards.filter(function(project) { return project.dataset.skills.split("|").includes(name); });
+    if (used.length) more.append(create("p", "tool-used", texts.usedFor));
+    used.forEach(function(project) {
+      const link = createButton("tool-project", project.dataset.short);
+      link.addEventListener("click", function() { showProject(project); });
+      more.append(link);
+    });
+    card.append(face, more);
+    tool.append(card);
+    // À la souris, survoler suffit ; la carte suit ensuite le pointeur
+    tool.addEventListener("pointermove", function(event) {
+      if (event.pointerType !== "mouse" || hands.classList.contains("packed")) return;
+      chooseCard(tool);
+      const box = tool.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+      const y = Math.min(1, Math.max(0, (event.clientY - box.top) / box.height));
+      card.style.setProperty("--x", (x * 100).toFixed(0) + "%");
+      card.style.setProperty("--y", (y * 100).toFixed(0) + "%");
+      if (calm.matches) return;
+      card.style.setProperty("--ry", ((x - 0.5) * 14).toFixed(1) + "deg");
+      card.style.setProperty("--rx", ((0.5 - y) * 10).toFixed(1) + "deg");
+    });
+    tool.addEventListener("pointerleave", function() {
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+    });
+    tools.push(tool);
+    hand.append(tool);
+  });
+  const title = groups.map(function(group) { return group.querySelector("h3").textContent; }).join(" & ");
+  hands.append(create("h3", "", title), hand);
+}
+const toolGroups = Array.from(document.querySelectorAll(".skill-group"));
+createHand(toolGroups.slice(0, 1));
+createHand(toolGroups.slice(1));
+
+// Piocher : le jeu se rassemble, puis se redistribue avec une carte au hasard
+const drawButton = createButton("btn", texts.draw);
+drawButton.addEventListener("click", function() {
+  const others = tools.filter(function(tool) { return tool !== chosen; });
+  const drawn = others[Math.floor(Math.random() * others.length)];
+  drawButton.disabled = true;
+  hands.classList.add("packed");
+  setTimeout(function() {
+    chooseCard(drawn);
+    hands.classList.remove("packed");
+    drawButton.disabled = false;
+    const box = drawn.getBoundingClientRect();
+    if (box.top < 90 || box.bottom > window.innerHeight) drawn.scrollIntoView({ block: "center" });
+  }, calm.matches ? 0 : 550);
+});
+hands.append(drawButton);
+document.querySelector(".skills-grid").replaceWith(hands);
+chooseCard(tools[1]);
+
+// Les cartes se distribuent quand la section apparaît
+if (!calm.matches) {
+  hands.classList.add("packed");
+  const deal = new IntersectionObserver(function(entries) {
+    if (!entries.some(function(entry) { return entry.isIntersecting; })) return;
+    hands.classList.remove("packed");
+    deal.disconnect();
+  }, { rootMargin: "0px 0px -25% 0px" });
+  deal.observe(hands);
+}
+
 // Images des projets en grand, avec passage de l'une à l'autre
 const viewer = create("dialog", "viewer");
 const viewerImage = create("img");
@@ -495,13 +522,11 @@ document.body.append(viewer);
 
 let viewed = 0;
 function view(index) {
-  const visible = cards.filter(function(card) { return !card.hidden; });
-  viewed = (index + visible.length) % visible.length;
-  const image = visible[viewed].querySelector(".zoom img");
+  viewed = (index + cards.length) % cards.length;
+  const image = cards[viewed].querySelector(".zoom img");
   viewerImage.src = image.src;
   viewerImage.alt = image.alt;
-  viewerTitle.textContent = visible[viewed].querySelector("h3").textContent;
-  previousButton.hidden = nextButton.hidden = visible.length < 2;
+  viewerTitle.textContent = cards[viewed].querySelector("h3").textContent;
 }
 
 cards.forEach(function(card) {
@@ -511,7 +536,7 @@ cards.forEach(function(card) {
   image.replaceWith(zoom);
   zoom.append(image);
   zoom.addEventListener("click", function() {
-    view(cards.filter(function(other) { return !other.hidden; }).indexOf(card));
+    view(cards.indexOf(card));
     viewer.showModal();
   });
 });
@@ -625,6 +650,9 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     });
   });
 }
+
+// Un lien direct vers le tableau du jury (…#jury) l'ouvre
+if (location.hash === "#jury") document.querySelector(".jury").open = true;
 
 // Met en surbrillance le lien du menu correspondant à la section affichée
 const navLinks = document.querySelectorAll(".nav-links a[href^='#']");

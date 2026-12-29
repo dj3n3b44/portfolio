@@ -19,7 +19,7 @@ Les autres projets sont présentés sur le site.
 ## 🛠 Le site
 - HTML, CSS et JavaScript, sans framework
 - Versions française et anglaise, avec redirection selon la langue du navigateur
-- Constellation interactive des projets et des outils, filtres, images en grand et questions-réponses
+- Constellation interactive des projets et des outils, images en grand et questions-réponses
 - Mise en page adaptée aux mobiles et respect du réglage « réduire les animations »
 - Formulaire de contact avec EmailJS
 - Hébergement avec GitHub Pages
@@ -30,7 +30,7 @@ Les autres projets sont présentés sur le site.
 | `index.html` | Redirection vers la bonne langue |
 | `fr.html`, `en.html` | Pages du portfolio |
 | `style.css` | Mise en forme |
-| `script.js` | Constellation, filtres, discussion, menu et formulaire de contact |
+| `script.js` | Constellation, discussion, menu et formulaire de contact |
 | `docs/` | CV, images et documents des projets |
 
 ## 🚀 Lancer en local

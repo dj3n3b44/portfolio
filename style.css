@@ -603,16 +603,6 @@ section {
   font-weight: 600;
   margin-bottom: 8px;
 }
-.key-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 22px;
-  list-style: none;
-  margin: 0 0 14px;
-  padding: 0;
-  font-weight: 700;
-  color: var(--blanc);
-}
 .badges {
   display: flex;
   flex-wrap: wrap;
@@ -662,10 +652,6 @@ section {
 }
 .analysis-body p {
   margin-bottom: 0.6em;
-}
-.analysis-skills {
-  font-size: 0.95rem;
-  color: var(--discret);
 }
 
 /* === Autres projets === */
@@ -776,12 +762,16 @@ section {
 /* === Compétences === */
 .skills-grid {
   display: grid;
-  gap: 36px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 32px 12px;
 }
+.skill-group:first-child { grid-column: 1 / -1; }
+.skill-group:nth-child(2) { grid-column: span 6; }
+.skill-group:nth-child(3) { grid-column: span 4; }
 .skills-logos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
 }
 .skill-item {
   display: flex;
@@ -829,21 +819,215 @@ img[src$="qlik_analytics.png"] {
   border-radius: 8px;
   background: var(--blanc);
 }
-.proof-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 36px;
-}
-.proof-card p {
-  margin: 0;
-  color: var(--discret);
-}
 .languages {
   margin: 48px 0 0;
   font-size: 1.1rem;
 }
 .languages strong {
   color: var(--blanc);
+}
+
+/* Cartes de la boîte à outils */
+.band-skills {
+  overflow: clip;
+}
+.hands h3 {
+  margin-bottom: 34px;
+}
+.hand {
+  display: flex;
+  height: 316px;
+  margin-bottom: 64px;
+}
+.tool {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 150px;
+  perspective: 900px;
+  transform: translateY(var(--drop)) rotate(var(--turn));
+  transform-origin: 100px 100%;
+  transition: flex-basis 0.35s, max-width 0.35s, transform 0.45s calc(var(--i) * 22ms) cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+.tool:last-child {
+  flex: 0 0 196px;
+  max-width: none;
+}
+.tool.chosen {
+  flex: 0 0 256px;
+  max-width: 256px;
+  z-index: 2;
+  transform: translateY(-20px);
+  transition-delay: 0s;
+}
+.tool-card {
+  position: relative;
+  width: 200px;
+  height: 290px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--c) 60%, #141c33);
+  border-radius: 20px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--c) 52%, #141c33), #141c33 72%);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  transition: width 0.35s, height 0.35s, transform 0.15s ease-out;
+}
+.chosen .tool-card {
+  width: 250px;
+  height: 352px;
+  border-color: var(--c);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6), 0 0 44px color-mix(in srgb, var(--c) 30%, transparent);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+/* Reflet qui suit la souris */
+.chosen .tool-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(220px circle at var(--x, 20%) var(--y, 0%), rgba(255, 255, 255, 0.2), transparent);
+}
+.tool-face {
+  display: block;
+  width: 100%;
+  padding: 20px 14px 8px;
+  border: 0;
+  background: none;
+  color: var(--blanc);
+  font: 700 0.94rem/1.25 var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+.tool:not(.chosen) .tool-face {
+  height: 100%;
+  padding-bottom: 200px;
+}
+.tool-face:focus-visible {
+  outline: 3px solid var(--blanc);
+  outline-offset: -5px;
+  border-radius: 18px;
+}
+.tool-face img {
+  display: block;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 14px;
+  object-fit: contain;
+}
+.tool-face span {
+  display: block;
+  max-width: 84px;
+}
+.tool:last-child span,
+.chosen .tool-face span {
+  max-width: none;
+}
+.chosen .tool-face {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+.tool-face img[src$="github.png"] {
+  filter: invert(1);
+}
+.tool-face img:is([src$="javafx.png"], [src$="mysql.svg"]) {
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--blanc);
+}
+.tool-more {
+  display: none;
+  padding: 0 16px 16px;
+}
+.chosen .tool-more {
+  display: block;
+  animation: sortie 0.35s 0.1s backwards;
+}
+@keyframes sortie {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.tool-more p {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.tool-more .tool-used {
+  margin-bottom: 6px;
+  color: var(--discret);
+  font-size: 0.92rem;
+}
+.tool-project {
+  position: relative;
+  z-index: 1;
+  margin: 0 5px 6px 0;
+  padding: 5px 9px;
+  border: 1px solid var(--c);
+  border-radius: 9px;
+  background: rgba(8, 12, 24, 0.55);
+  color: var(--blanc);
+  font: 600 0.88rem var(--font);
+  cursor: pointer;
+}
+.tool-project:hover {
+  background: color-mix(in srgb, var(--c) 35%, #080c18);
+}
+/* Jeu rassemblé, avant la distribution */
+.packed .tool {
+  transform: translateY(90px) rotate(0deg) scale(0.8);
+  opacity: 0;
+}
+@media (max-width: 1240px) {
+  /* Pas assez de place pour l'éventail : les cartes se posent côte à côte */
+  .hands h3 {
+    margin-bottom: 14px;
+  }
+  .hand {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    grid-auto-flow: dense;
+    gap: 10px;
+    height: auto;
+    margin-bottom: 32px;
+  }
+  .hand .tool {
+    max-width: none;
+    transform: none;
+  }
+  .hand .tool.chosen {
+    grid-column: 1 / -1;
+  }
+  .packed .hand .tool {
+    transform: translateY(40px);
+  }
+  .tool .tool-card {
+    width: 100%;
+    height: 100%;
+    min-height: 122px;
+  }
+  .tool:not(.chosen) .tool-face {
+    padding: 16px 6px 12px;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+  .tool:not(.chosen) .tool-face img {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 10px;
+  }
+  .tool:not(.chosen) .tool-face span {
+    max-width: none;
+  }
+  .chosen .tool-face {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .chosen .tool-face img {
+    margin: 0;
+  }
+  .tool-project {
+    min-height: 40px;
+    padding: 6px 13px;
+    font-size: 0.98rem;
+  }
 }
 
 /* === Contact === */
@@ -963,6 +1147,15 @@ img[src$="qlik_analytics.png"] {
 }
 
 /* === Jury BUT === */
+.jury summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--bleu);
+  padding: 8px 0;
+}
+.band-jury .section-intro {
+  margin-bottom: 16px;
+}
 .table-wrapper {
   overflow-x: auto;
 }
@@ -1054,49 +1247,8 @@ footer p {
   white-space: nowrap;
 }
 
-/* Filtres */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 32px;
-}
-.filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 8px 18px;
-  border: 1px solid #50608a;
-  border-radius: 12px;
-  background: transparent;
-  color: var(--texte);
-  font: 700 1rem var(--font);
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-}
-.filter:hover {
-  border-color: var(--bleu);
-}
-.filter-count {
-  color: var(--discret);
-}
-.filter[aria-pressed="true"] {
-  background: var(--bleu);
-  border-color: var(--bleu);
-  color: #06152b;
-}
-.filter[aria-pressed="true"] .filter-count {
-  color: inherit;
-}
-.filtered .project-card {
-  grid-column: span 3;
-}
-.filtered .featured-list {
-  margin-bottom: 28px;
-}
-.site-nav {
-  view-transition-name: menu;
+.more-button {
+  margin-top: 32px;
 }
 
 /* Images à agrandir */
@@ -1173,70 +1325,12 @@ footer p {
   border-color: var(--bleu);
 }
 
-/* Logos à cliquer */
-.skill-button {
-  border: 0;
-  color: inherit;
-  font-family: inherit;
-  cursor: pointer;
-  outline: 2px solid transparent;
-}
-.skill-button[aria-expanded="true"] {
-  background: var(--carte-2);
-  outline-color: var(--bleu);
-}
-.skill-button:focus-visible {
-  outline: 3px solid var(--menthe);
-}
-.skill-panel {
-  margin-top: 14px;
-  padding: 22px;
-  border-radius: 18px;
-  background: var(--carte-2);
-  animation: apparait 0.25s ease-out;
-}
-.skill-panel-title {
-  margin-bottom: 14px;
-  font-weight: 700;
-  color: var(--blanc);
-}
-.skill-projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 12px;
-}
-.skill-project {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px;
-  border: 1px solid transparent;
-  border-radius: 14px;
-  background: var(--carte);
-  color: var(--blanc);
-  font: 600 1rem/1.3 var(--font);
-  text-align: left;
-  cursor: pointer;
-}
-.skill-project:hover {
-  border-color: var(--bleu);
-}
-.skill-project img {
-  flex: none;
-  width: 72px;
-  height: 54px;
-  border-radius: 8px;
-  object-fit: cover;
-}
 .highlight {
   outline: 3px solid transparent;
   animation: repere 2.4s ease-out;
 }
 @keyframes repere {
   0%, 60% { outline-color: var(--menthe); }
-}
-@keyframes apparait {
-  from { opacity: 0; transform: translateY(-8px); }
 }
 
 /* Les cartes montent légèrement en entrant dans l'écran */
@@ -1287,6 +1381,9 @@ footer p {
   .map {
     height: 1060px;
   }
+  .skill-group:nth-child(n) {
+    grid-column: 1 / -1;
+  }
   /* La discussion passe au-dessus des questions, pour voir la réponse en cliquant */
   .band-questions .container {
     gap: 20px;
@@ -1315,7 +1412,6 @@ footer p {
   .project-card:nth-child(-n + 2) {
     grid-column: span 3;
   }
-  .proof-grid,
   .competences {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1370,9 +1466,6 @@ footer p {
   .project-card:nth-child(-n + 2) {
     grid-column: 1 / -1;
   }
-  .filter {
-    padding: 8px 14px;
-  }
   .timeline-item {
     display: flex;
     flex-direction: column;
@@ -1386,7 +1479,6 @@ footer p {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
-  .proof-grid,
   .competences {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1406,11 +1498,18 @@ footer p {
   .zoom:hover img {
     transform: none;
   }
-  .skill-panel,
-  .message {
+  .message,
+  .chosen .tool-more {
     animation: none;
   }
   .project-card:hover {
     transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool,
+  .tool.chosen,
+  .tool-card {
+    transition: none;
   }
 }

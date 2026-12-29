@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=7">
   <meta name="theme-color" content="#0a0e1a">
 </head>
 <body>
@@ -32,7 +32,6 @@
         <a href="#background">Background</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
-        <a href="#jury">BUT Jury</a>
         <a class="nav-lang" href="fr.html" hreflang="fr" lang="fr">FR</a>
       </div>
     </div>
@@ -75,26 +74,28 @@
       </div>
     </header>
 
+    <!-- CONSTELLATION (construite par script.js) -->
+    <section class="band-map" hidden>
+      <div class="container">
+        <h2>It is all connected</h2>
+        <p class="section-intro">My projects, and the tools behind each one.</p>
+      </div>
+    </section>
+
     <!-- PROJECTS -->
     <section class="band-projects" id="projects">
       <div class="container">
         <h2>My projects</h2>
-        <p class="section-intro">A selection of my most representative work, in a company and at university. Click an image to enlarge it.</p>
 
         <div class="featured-list">
 
-          <article class="featured-card amasco" id="carte-stage-amasco" data-short="Amasco internship" data-type="web" data-skills="HTML|CSS|JavaScript|Google Apps Script">
+          <article class="featured-card amasco" id="carte-stage-amasco" data-short="Amasco internship" data-skills="HTML|CSS|JavaScript|Google Apps Script">
             <div class="featured-media">
               <img loading="lazy" src="docs/images/soutenance_amasco.png" alt="Internship presentation at Les Ateliers Amasco">
             </div>
             <div class="project-body">
               <span class="project-tag">Company internship · GDPR Project Manager</span>
               <h3>Amasco Internship: Media Flow &amp; GDPR</h3>
-              <ul class="key-facts">
-                <li><strong>8</strong> weeks</li>
-                <li>Web application</li>
-                <li>GDPR compliance</li>
-              </ul>
               <p class="project-desc">Development of a web application and a Google Apps Script backend: moderation dashboard and automatic image rights assignment algorithm.</p>
               <div class="badges">
                 <span class="badge"><img src="docs/images/html.png" alt=""> HTML/CSS</span>
@@ -104,7 +105,6 @@
                 <summary>Key takeaways</summary>
                 <div class="analysis-body">
                   <p>This project confronted me with real legal compliance issues. Translating GDPR rules into code taught me to think of a project first in terms of business needs and security, before technology.</p>
-                  <p class="analysis-skills">BUT skills: Develop applications, Manage information data, Lead a project.</p>
                 </div>
               </details>
               <div class="project-actions">
@@ -114,30 +114,19 @@
             </div>
           </article>
 
-          <article class="featured-card air" id="carte-sae-qlik" data-short="Air quality" data-type="data" data-skills="SQL|Python|Qlik Analytics">
+          <article class="featured-card air" id="carte-sae-qlik" data-short="Air quality" data-skills="SQL|Python|Qlik Analytics">
             <div class="featured-media">
               <img loading="lazy" class="img-top" src="docs/images/qlik_dashboard.jpg" alt="Qlik dashboard on air quality">
             </div>
             <div class="project-body">
               <span class="project-tag">University project · Team work</span>
               <h3>Data Management &amp; Analysis (SQL &amp; Qlik)</h3>
-              <ul class="key-facts">
-                <li><strong>3</strong> datasets</li>
-                <li>Team of <strong>4</strong></li>
-                <li>Relational &amp; multidimensional models</li>
-              </ul>
               <p class="project-desc">Study of global air quality: merging and cleaning three datasets (OpenAQ, World Cities, World Bank) with Python, relational (3NF) and multidimensional (constellation schema) modeling, then a Qlik dashboard to spot anomalies.</p>
               <div class="badges">
                 <span class="badge"><img src="docs/images/mysql.svg" alt=""> SQL</span>
                 <span class="badge"><img src="docs/images/python.svg" alt=""> Python</span>
                 <span class="badge"><img src="docs/images/qlik_analytics.png" alt=""> Qlik Analytics</span>
               </div>
-              <details class="analysis">
-                <summary>BUT skills</summary>
-                <div class="analysis-body">
-                  <p class="analysis-skills">Manage information data, Work in an IT team.</p>
-                </div>
-              </details>
               <div class="project-actions">
                 <a class="btn btn-primary" href="docs/images/qlik_dashboard.jpg" target="_blank">View the dashboard</a>
                 <a class="link-secondary" href="docs/projet/Rapport_SAE_Qualite_Air.pdf" target="_blank">Read the report (PDF, in French)</a>
@@ -145,17 +134,13 @@
             </div>
           </article>
 
-          <article class="featured-card buvette" id="carte-buvette" data-short="Snack bar" data-type="web data" data-skills="PHP|SQL|HTML|CSS|GitHub">
+          <article class="featured-card buvette" id="carte-buvette" data-short="Snack bar" data-skills="PHP|SQL|HTML|CSS|GitHub">
             <div class="featured-media">
               <img loading="lazy" src="docs/images/buvette_project.png" alt="Screenshot of the student association snack bar project">
             </div>
             <div class="project-body">
               <span class="project-tag">University project</span>
               <h3>Student Association Snack Bar (MVC)</h3>
-              <ul class="key-facts">
-                <li>MVC architecture</li>
-                <li>Real-time stock &amp; sales</li>
-              </ul>
               <p class="project-desc">PHP/SQL web application (MVC architecture) to manage inventory and sales in real time.</p>
               <div class="badges">
                 <span class="badge"><img src="docs/images/php.png" alt=""> PHP</span>
@@ -165,7 +150,6 @@
                 <summary>Key takeaways</summary>
                 <div class="analysis-body">
                   <p>I realized the importance of separating business logic from display using MVC. I also learned that a poorly modeled database makes evolution complex, which now guides how I code.</p>
-                  <p class="analysis-skills">BUT skills: Develop applications, Manage information data, Lead a project.</p>
                 </div>
               </details>
               <div class="project-actions">
@@ -180,7 +164,7 @@
 
         <div class="project-grid">
 
-          <article class="project-card" id="carte-jeu" data-short="2D game" data-type="autre" data-skills="Java|JavaFX|Git|GitHub|IntelliJ IDEA">
+          <article class="project-card" id="carte-jeu" data-short="2D game" data-skills="Java|JavaFX|Git|GitHub|IntelliJ IDEA">
             <img loading="lazy" src="docs/images/java_game.png" alt="Screenshot of the JavaFX 2D game">
             <div class="project-body">
               <h3>2D Game (JavaFX)</h3>
@@ -193,14 +177,13 @@
                 <summary>Key takeaways</summary>
                 <div class="analysis-body">
                   <p>This was my first real test managing Git conflicts in a group. I understood that good individual code isn't enough: agreeing on the overall architecture before coding is necessary.</p>
-                  <p class="analysis-skills">BUT skills: Develop applications, Lead a project, Work in an IT team.</p>
                 </div>
               </details>
               <a class="btn btn-github" href="https://github.com/dj3n3b44/Project_2DGame" target="_blank" rel="noopener">View the code on GitHub</a>
             </div>
           </article>
 
-          <article class="project-card" data-short="Database" data-type="data" data-skills="SQL">
+          <article class="project-card" data-short="Database" data-skills="SQL">
             <img loading="lazy" src="docs/images/sql_project.png" alt="Screenshot of the MySQL modeling project">
             <div class="project-body">
               <h3>Database Modeling (MySQL)</h3>
@@ -212,14 +195,13 @@
                 <summary>Key takeaways</summary>
                 <div class="analysis-body">
                   <p>Crucial lesson: never rush into coding. Ensuring theoretical data integrity prevents future flaws.</p>
-                  <p class="analysis-skills">BUT skills: Manage information data.</p>
                 </div>
               </details>
               <a class="btn btn-secondary" href="docs/projet/projet_vente_velo.zip" download>Download the project (ZIP)</a>
             </div>
           </article>
 
-          <article class="project-card" data-short="Server" data-type="autre" data-skills="Ubuntu|PHP|SQL">
+          <article class="project-card" data-short="Server" data-skills="Ubuntu|PHP|SQL">
             <img loading="lazy" src="docs/images/vm.png" alt="Screenshot of the LAMP server project">
             <div class="project-body">
               <h3>Network Server (LAMP)</h3>
@@ -232,7 +214,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-short="Olympics site" data-type="web" data-skills="HTML|CSS|JavaScript">
+          <article class="project-card" data-short="Olympics site" data-skills="HTML|CSS|JavaScript">
             <img loading="lazy" src="docs/images/web_project.png" alt="Screenshot of the Olympic Games website">
             <div class="project-body">
               <h3>Olympic Games Website</h3>
@@ -245,7 +227,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-short="Robotic hand" data-type="autre" data-skills="">
+          <article class="project-card" data-short="Robotic hand" data-skills="">
             <img loading="lazy" src="docs/images/projet_robot_web.jpg" alt="Photo of the robotic hand">
             <div class="project-body">
               <h3>Robotic Hand (Arduino)</h3>
@@ -266,7 +248,6 @@
     <section class="band-background" id="background">
       <div class="container">
         <h2>Experience &amp; education</h2>
-        <p class="section-intro">Most recent first.</p>
 
         <div class="timeline">
           <div class="timeline-item">
@@ -283,7 +264,6 @@
               <summary>Key takeaways</summary>
               <div class="analysis-body">
                 <p>Passing on concepts to young people forced me to simplify my explanations. This experience built my communication skills, a major asset for teamwork.</p>
-                <p class="analysis-skills">BUT skills: Work in an IT team.</p>
               </div>
             </details>
           </div>
@@ -314,63 +294,42 @@
     <section class="band-skills" id="skills">
       <div class="container">
         <h2>My toolbox</h2>
-        <p class="section-intro">The languages and tools I have used in my projects. Click a logo to see where I used it.</p>
+        <p class="section-intro">Pick a card to see what the tool does and where I used it.</p>
 
         <div class="skills-grid">
           <div class="skill-group">
             <h3>Languages</h3>
             <div class="skills-logos">
-              <div class="skill-item"><img src="docs/images/java.png" alt=""><span>Java</span></div>
-              <div class="skill-item"><img src="docs/images/mysql.svg" alt=""><span>SQL</span></div>
-              <div class="skill-item"><img src="docs/images/php.png" alt=""><span>PHP</span></div>
-              <div class="skill-item"><img src="docs/images/html.png" alt=""><span>HTML</span></div>
-              <div class="skill-item"><img src="docs/images/css.png" alt=""><span>CSS</span></div>
-              <div class="skill-item"><img class="logo-large" src="docs/images/javafx.png" alt=""><span>JavaFX</span></div>
-              <div class="skill-item"><img src="docs/images/javascript.svg" alt=""><span>JavaScript</span></div>
-              <div class="skill-item"><img src="docs/images/python.svg" alt=""><span>Python</span></div>
-              <div class="skill-item"><img src="docs/images/c.svg" alt=""><span>C</span></div>
-              <div class="skill-item"><img src="docs/images/appsscript.svg" alt=""><span>Google Apps Script</span></div>
+              <div class="skill-item" style="--c:#f0931c" data-info="A language for building software and games."><img src="docs/images/java.png" alt=""><span>Java</span></div>
+              <div class="skill-item" style="--c:#4db6e8" data-info="The language for organizing and querying a database."><img src="docs/images/mysql.svg" alt=""><span>SQL</span></div>
+              <div class="skill-item" style="--c:#9a9fe0" data-info="It runs the server side of a website: accounts, stock, sales."><img src="docs/images/php.png" alt=""><span>PHP</span></div>
+              <div class="skill-item" style="--c:#f16529" data-info="It structures the content of a web page."><img src="docs/images/html.png" alt=""><span>HTML</span></div>
+              <div class="skill-item" style="--c:#33a9dc" data-info="It gives a web page its look."><img src="docs/images/css.png" alt=""><span>CSS</span></div>
+              <div class="skill-item" style="--c:#6fa3c7" data-info="It creates the windows and display of Java software."><img class="logo-large" src="docs/images/javafx.png" alt=""><span>JavaFX</span></div>
+              <div class="skill-item" style="--c:#f0db4f" data-info="It makes a web page interactive, like these cards."><img src="docs/images/javascript.svg" alt=""><span>JavaScript</span></div>
+              <div class="skill-item" style="--c:#ffd94c" data-info="A handy language for cleaning and preparing data."><img src="docs/images/python.svg" alt=""><span>Python</span></div>
+              <div class="skill-item" style="--c:#659ad3" data-info="A language close to the machine, for learning how programs really work."><img src="docs/images/c.svg" alt=""><span>C</span></div>
+              <div class="skill-item" style="--c:#4285f4" data-info="It automates Google tools such as Sheets and Drive."><img src="docs/images/appsscript.svg" alt=""><span>Google Apps Script</span></div>
             </div>
           </div>
 
           <div class="skill-group">
             <h3>Tools</h3>
             <div class="skills-logos">
-              <div class="skill-item"><img src="docs/images/git.png" alt=""><span>Git</span></div>
-              <div class="skill-item"><img src="docs/images/github.png" alt=""><span>GitHub</span></div>
-              <div class="skill-item"><img src="docs/images/intellij.png" alt=""><span>IntelliJ IDEA</span></div>
-              <div class="skill-item"><img src="docs/images/vscode.png" alt=""><span>VS Code</span></div>
-              <div class="skill-item"><img src="docs/images/qlik_analytics.png" alt=""><span>Qlik Analytics</span></div>
+              <div class="skill-item" style="--c:#f4623a" data-info="It keeps the history of the code and lets a team work on it together."><img src="docs/images/git.png" alt=""><span>Git</span></div>
+              <div class="skill-item" style="--c:#dfe7f7" data-info="The site where I share the code of my projects."><img src="docs/images/github.png" alt=""><span>GitHub</span></div>
+              <div class="skill-item" style="--c:#fe5a8b" data-info="A code editor, ideal for Java."><img src="docs/images/intellij.png" alt=""><span>IntelliJ IDEA</span></div>
+              <div class="skill-item" style="--c:#2aa5f0" data-info="A code editor for every language."><img src="docs/images/vscode.png" alt=""><span>VS Code</span></div>
+              <div class="skill-item" style="--c:#19b85a" data-info="It turns data into clear dashboards."><img src="docs/images/qlik_analytics.png" alt=""><span>Qlik Analytics</span></div>
             </div>
           </div>
 
           <div class="skill-group">
             <h3>Systems</h3>
             <div class="skills-logos">
-              <div class="skill-item"><img src="docs/images/ubuntu.png" alt=""><span>Ubuntu</span></div>
-              <div class="skill-item"><img src="docs/images/windows.png" alt=""><span>Windows</span></div>
+              <div class="skill-item" style="--c:#f05a28" data-info="A Linux operating system, often used for servers."><img src="docs/images/ubuntu.png" alt=""><span>Ubuntu</span></div>
+              <div class="skill-item" style="--c:#2b9df4" data-info="The operating system on most office computers."><img src="docs/images/windows.png" alt=""><span>Windows</span></div>
             </div>
-          </div>
-        </div>
-
-        <h3 class="subsection-title">Soft skills, in practice</h3>
-
-        <div class="proof-grid">
-          <div class="proof-card">
-            <h3>Autonomy &amp; rigor</h3>
-            <p>During my 8-week internship, I carried out a GDPR study and developed a web application for the company.</p>
-          </div>
-          <div class="proof-card">
-            <h3>Teamwork</h3>
-            <p>Air quality project in a team of 4 and a 2D game built in a group, including Git conflict management.</p>
-          </div>
-          <div class="proof-card">
-            <h3>Teaching</h3>
-            <p>Designed and led programming workshops at Telligo: explaining technical concepts in simple terms.</p>
-          </div>
-          <div class="proof-card">
-            <h3>Adaptability</h3>
-            <p>BAFA with a specialization in welcoming children with disabilities, and varied youth leadership experience.</p>
           </div>
         </div>
 
@@ -447,6 +406,8 @@
         <h2>Projects &amp; BUT skills</h2>
         <p class="section-intro">This matrix links my projects to the BUT Informatique skills, offering a dual reading of my portfolio.</p>
 
+        <details class="jury">
+        <summary>Show details</summary>
         <div class="table-wrapper">
           <table class="matrix">
             <tr>
@@ -520,6 +481,7 @@
             <span class="competence-detail"><i>Tools used:</i> Git, GitHub, communication and outreach.</span>
           </li>
         </ul>
+        </details>
       </div>
     </section>
 
@@ -537,7 +499,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=7"></script>
 
 </body>
 </html>
