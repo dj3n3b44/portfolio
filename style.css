@@ -372,8 +372,9 @@ section {
   filter: invert(1);
   background: #e3d9bf; /* devient var(--carte-2) une fois inversé */
 }
-.node img[src$="javafx.png"] {
-  padding: 5px;
+.node img[src$="javafx.png"],
+.node img[src$="mysql.svg"] {
+  padding: 7px;
   background: var(--blanc);
 }
 .has-focus .node:not(.lit) {
@@ -818,7 +819,14 @@ section {
 img[src$="qlik_analytics.png"] {
   border-radius: 22%;
 }
-.badge img[src$="javafx.png"] {
+.badge img[src$="javafx.png"],
+.badge img[src$="mysql.svg"] {
+  border-radius: 4px;
+  background: var(--blanc);
+}
+.skill-item img[src$="mysql.svg"] {
+  padding: 4px;
+  border-radius: 8px;
   background: var(--blanc);
 }
 .proof-grid {
@@ -1277,7 +1285,7 @@ footer p {
     justify-self: center;
   }
   .map {
-    height: 860px;
+    height: 1060px;
   }
   /* La discussion passe au-dessus des questions, pour voir la réponse en cliquant */
   .band-questions .container {
@@ -1315,6 +1323,7 @@ footer p {
 
 @media (max-width: 640px) {
   .map {
+    height: 860px;
     margin-inline: -10px;
   }
   .node-skill {
